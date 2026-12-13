@@ -148,3 +148,13 @@ Route::middleware(['auth', 'role:user'])
         Route::get('/artikel/{id}', [ArtikelController::class, 'show'])
             ->name('artikel.show');
     });
+
+        // API PUBLIK KATEGORI MASALAH
+        Route::get('/api/kategori-masalah', function () {
+            return \App\Models\KategoriMasalah::select(
+            'id',
+            'nama_kategori',
+            'deskripsi',
+            'prioritas'
+        )->get();
+    });
