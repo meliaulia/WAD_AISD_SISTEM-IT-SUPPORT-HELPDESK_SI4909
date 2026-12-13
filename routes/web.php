@@ -70,3 +70,10 @@ Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(f
     Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel.index');
     Route::get('/artikel/{id}', [ArtikelController::class, 'show'])->name('artikel.show');
 });
+
+Route::get('/api/teknisi', function () {
+    return \App\Models\Teknisi::select(
+        'keahlian',
+        'ketersediaan'
+    )->get();
+});
